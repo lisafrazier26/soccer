@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FC Euskadi | Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --red:    #D62618;
+      --green:  #009C46;
+      --white:  #FFFFFF;
+      --black:  #0D0D0D;
+      --dark:   #111111;
+      --gray:   #1e1e1e;
+      --light-gray: #f4f4f4;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13,13,13,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo .crest {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .nav-logo-text .club {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+
+    .nav-logo-text .tagline {
+      font-size: 0.6rem;
+      color: var(--green);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 18px; right: 18px;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+      transform-origin: left;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a.active { color: var(--red); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Basque flag-inspired diagonal background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--red);
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 35%, rgba(0,156,70,0.18) 35%, rgba(0,156,70,0.18) 65%, transparent 65%),
+        linear-gradient(45deg,  transparent 35%, rgba(0,156,70,0.18) 35%, rgba(0,156,70,0.18) 65%, transparent 65%);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(13,13,13,0.35) 0%, rgba(13,13,13,0.7) 100%);
+    }
+
+    /* Large soccer ball watermark */
+    .hero-ball {
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 600px;
+      height: 600px;
+      opacity: 0.07;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 900px;
+      animation: heroFadeUp 1s ease both;
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--green);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      color: var(--white);
+      text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+      letter-spacing: 4px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      max-width: 560px;
+      margin: 0 auto 44px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--red);
+      padding: 16px 40px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      border: 3px solid var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--red);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 40px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      border: 3px solid rgba(255,255,255,0.5);
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      animation: bounce 2s ease infinite;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .scroll-indicator svg { width: 20px; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--green);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      padding: 28px 16px;
+      text-align: center;
+      border-right: 2px solid rgba(255,255,255,0.15);
+      transition: background 0.2s;
+    }
+
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(0,0,0,0.12); }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-top: 4px;
+    }
+
+    /* ─── SECTION DEFAULTS ─── */
+    section {
+      padding: 100px 48px;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-box {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--gray);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Placeholder field visual */
+    .field-visual {
+      width: 100%;
+      height: 100%;
+      background: #1a5c2e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .field-visual::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 3px solid rgba(255,255,255,0.4);
+      border-radius: 2px;
+    }
+
+    .field-visual::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      border: 3px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+    }
+
+    .field-line-h {
+      position: absolute;
+      top: 50%;
+      left: 12px; right: 12px;
+      height: 3px;
+      background: rgba(255,255,255,0.4);
+      transform: translateY(-50%);
+    }
+
+    /* Accent box overlay */
+    .about-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 160px;
+      height: 160px;
+      background: var(--red);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .about-tag {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 2px;
+    }
+
+    .about-text { }
+
+    .about-text .section-body { margin-bottom: 36px; }
+
+    /* ─── NEXT MATCH ─── */
+    .next-match {
+      background: var(--red);
+      text-align: center;
+      padding: 80px 48px;
+    }
+
+    .next-match .section-label { color: rgba(255,255,255,0.6); }
+
+    .match-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 6px;
+      padding: 48px 64px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .match-team {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team-crest-lg {
+      width: 80px;
+      height: 80px;
+    }
+
+    .team-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+    }
+
+    .vs-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vs-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .match-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+    }
+
+    .match-date {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-top: 4px;
+    }
+
+    /* ─── NEWS / FEATURED SECTION ─── */
+    .news {
+      background: var(--black);
+    }
+
+    .news-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .news-card {
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--gray);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .news-card:hover { transform: translateY(-6px); }
+
+    .news-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .news-card:nth-child(1) .news-img { background: linear-gradient(135deg, #1a5c2e, #0d3a1c); aspect-ratio: 16/9; }
+    .news-card:nth-child(2) .news-img { background: linear-gradient(135deg, #8a1510, #5a0d0a); }
+    .news-card:nth-child(3) .news-img { background: linear-gradient(135deg, #003d1e, #001a0d); }
+
+    .news-cat {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+    }
+
+    .news-card:nth-child(1) .news-cat { background: var(--red); }
+
+    .news-body {
+      padding: 24px;
+    }
+
+    .news-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .news-card:nth-child(1) .news-title { font-size: 1.6rem; }
+
+    .news-date {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* ─── VALUES STRIP ─── */
+    .values {
+      background: var(--green);
+      padding: 70px 48px;
+    }
+
+    .values-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .value-item { text-align: center; }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .value-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .value-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080808;
+      border-top: 3px solid var(--red);
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding: 64px 48px;
+    }
+
+    .footer-brand .club-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-flag {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .flag-stripe {
+      width: 18px;
+      height: 12px;
+      border-radius: 1px;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { gap: 2px; }
+      .nav-links a { padding: 8px 10px; font-size: 0.8rem; }
+      section { padding: 70px 24px; }
+      .about { grid-template-columns: 1fr; gap: 48px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .values-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 16px; }
+      .nav-logo-text .club { font-size: 1.2rem; }
+      section { padding: 60px 16px; }
+      .hero h1 { font-size: 4.5rem; }
+      .match-card { padding: 32px 24px; gap: 24px; }
+      .footer-main { grid-template-columns: 1fr; padding: 40px 24px; }
+      .footer-bottom { padding: 20px 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <!-- SVG Crest -->
+      <svg class="crest" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="shield-clip">
+            <path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z"/>
+          </clipPath>
+        </defs>
+        <!-- Shield background -->
+        <path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z" fill="#D62618"/>
+        <!-- Green saltire (X cross) -->
+        <g clip-path="url(#shield-clip)">
+          <line x1="12" y1="8"  x2="88" y2="96" stroke="#009C46" stroke-width="18"/>
+          <line x1="88" y1="8"  x2="12" y2="96" stroke="#009C46" stroke-width="18"/>
+          <!-- White cross (+) -->
+          <rect x="44" y="8"  width="12" height="88" fill="white"/>
+          <rect x="12" y="44" width="76" height="12" fill="white"/>
+        </g>
+        <!-- Shield border -->
+        <path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z" fill="none" stroke="white" stroke-width="2.5"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="club">FC Euskadi</span>
+        <span class="tagline">Aurrera Betiko &bull; Ever Forward</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <!-- Soccer ball watermark -->
+    <svg class="hero-ball" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="white" stroke-width="5"/>
+      <polygon points="100,20 120,70 172,70 130,100 145,152 100,122 55,152 70,100 28,70 80,70" fill="white"/>
+    </svg>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">⚽ Season 2025 · Ikurriña FC League</span>
+      <h1>Passion.<br><span>Grit.</span>Glory.</h1>
+      <p class="hero-sub">
+        FC Euskadi plays with the heart of the Basque Country — bold, fearless, and united. Every match is a battle. Every battle is ours.
+      </p>
+      <div class="hero-buttons">
+        <a href="schedule.html" class="btn-primary">View Schedule</a>
+        <a href="team.html" class="btn-secondary">Meet the Team</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══ STATS BAR ═══ -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">14</div>
+      <div class="stat-label">Wins This Season</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Losses</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">47</div>
+      <div class="stat-label">Goals Scored</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1st</div>
+      <div class="stat-label">League Standing</div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT SECTION ═══ -->
+  <section class="about">
+    <div class="about-visual">
+      <div class="about-img-box">
+        <div class="field-visual">
+          <div class="field-line-h"></div>
+          <!-- corner arcs -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 400 300" preserveAspectRatio="none">
+            <rect x="16" y="16" width="368" height="268" rx="2" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <line x1="16" y1="150" x2="384" y2="150" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <circle cx="200" cy="150" r="50" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <circle cx="200" cy="150" r="4" fill="rgba(255,255,255,0.5)"/>
+            <rect x="16" y="100" width="55" height="100" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <rect x="329" y="100" width="55" height="100" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <rect x="16" y="120" width="24" height="60" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+            <rect x="360" y="120" width="24" height="60" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>
+          </svg>
+          <div style="position:absolute;bottom:50%;left:50%;transform:translate(-50%,50%);font-size:3.5rem;">⚽</div>
+        </div>
+        <div class="about-tag">Est. 2018</div>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+
+    <div class="about-text">
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">Born to Play.<br>Built to Win.</h2>
+      <p class="section-body">
+        FC Euskadi was founded in 2018 with one mission: bring the relentless spirit of Basque football to our city. Inspired by the legendary Athletic Club Bilbao — a team that has never been relegated — we play with pride, unity, and an unbreakable will to compete.
+      </p>
+      <p class="section-body" style="margin-top:16px;">
+        Our colors — red, white, and green — are more than a kit. They are a declaration of identity, passion, and belonging.
+      </p>
+      <br/>
+      <a href="team.html" class="btn-primary" style="display:inline-block; margin-top:8px;">Meet the Squad</a>
+    </div>
+  </section>
+
+  <!-- ═══ NEXT MATCH ═══ -->
+  <section class="next-match">
+    <p class="section-label">Upcoming Fixture</p>
+    <h2 class="section-title">Next Match</h2>
+
+    <div class="match-card">
+      <!-- Home team -->
+      <div class="match-team">
+        <svg class="team-crest-lg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs><clipPath id="s2"><path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z"/></clipPath></defs>
+          <path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z" fill="#D62618"/>
+          <g clip-path="url(#s2)">
+            <line x1="12" y1="8" x2="88" y2="96" stroke="#009C46" stroke-width="18"/>
+            <line x1="88" y1="8" x2="12" y2="96" stroke="#009C46" stroke-width="18"/>
+            <rect x="44" y="8" width="12" height="88" fill="white"/>
+            <rect x="12" y="44" width="76" height="12" fill="white"/>
+          </g>
+          <path d="M50 8 L88 20 L88 55 Q88 82 50 96 Q12 82 12 55 L12 20 Z" fill="none" stroke="white" stroke-width="2.5"/>
+        </svg>
+        <div class="team-name">FC Euskadi</div>
+      </div>
+
+      <!-- VS block -->
+      <div class="vs-block">
+        <div class="vs-text">VS</div>
+        <div class="match-meta">📍 Home · Ikurriña Stadium</div>
+        <div class="match-date">Saturday, April 5 · 3:00 PM</div>
+      </div>
+
+      <!-- Away team -->
+      <div class="match-team">
+        <div style="width:80px;height:80px;background:#1e3a5f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🛡️</div>
+        <div class="team-name">Bilbao City FC</div>
+      </div>
+    </div>
+
+    <br/><br/>
+    <a href="schedule.html" class="btn-primary" style="border-color:white;background:white;color:var(--red);">Full Schedule →</a>
+  </section>
+
+  <!-- ═══ NEWS ═══ -->
+  <section class="news">
+    <div class="news-header">
+      <div>
+        <p class="section-label">Latest Updates</p>
+        <h2 class="section-title">Club News</h2>
+      </div>
+      <a href="#" style="color:var(--green);font-weight:700;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;">All News →</a>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img">
+          ⚽
+          <span class="news-cat">Match Report</span>
+        </div>
+        <div class="news-body">
+          <div class="news-title">Dominant 4–1 Victory Keeps FC Euskadi at Top of Table</div>
+          <div class="news-date">March 24, 2025</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🏋️</div>
+        <div class="news-body">
+          <div class="news-title">Pre-Season Training Camp Begins Next Week</div>
+          <div class="news-date">March 20, 2025</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">🏆</div>
+        <div class="news-body">
+          <div class="news-title">FC Euskadi Advances to Regional Cup Semi-Finals</div>
+          <div class="news-date">March 15, 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VALUES ═══ -->
+  <section class="values">
+    <div class="values-inner">
+      <div class="value-item">
+        <span class="value-icon">🔥</span>
+        <div class="value-title">Passion</div>
+        <p class="value-desc">We don't just play the game — we live it. Every training session, every match, every sprint is fueled by a fire that doesn't go out.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">🤝</span>
+        <div class="value-title">Unity</div>
+        <p class="value-desc">Inspired by the Basque tradition of community, we are stronger together. There are no stars — only a team.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-icon">🏆</span>
+        <div class="value-title">Excellence</div>
+        <p class="value-desc">We hold ourselves to the highest standard on and off the pitch. Good enough is never good enough for FC Euskadi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="club-name">FC Euskadi</div>
+        <p>Playing with the heart of the Basque Country. Bold, fearless, and united — in every match, every season.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="team.html">Team Members</a></li>
+          <li><a href="contact.html">Coach Contact</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Club</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">History</a></li>
+          <li><a href="#">Sponsors</a></li>
+          <li><a href="#">Join the Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FC Euskadi · All Rights Reserved</p>
+      <div class="footer-flag" title="Ikurriña — Basque Flag">
+        <!-- mini ikurriña -->
+        <svg width="40" height="27" viewBox="0 0 40 27" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="27" fill="#D62618"/>
+          <line x1="0" y1="0" x2="40" y2="27" stroke="#009C46" stroke-width="8"/>
+          <line x1="40" y1="0" x2="0" y2="27" stroke="#009C46" stroke-width="8"/>
+          <rect x="17.5" y="0" width="5" height="27" fill="white"/>
+          <rect x="0" y="11" width="40" height="5" fill="white"/>
+        </svg>
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.3);letter-spacing:2px;">AURRERA</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
